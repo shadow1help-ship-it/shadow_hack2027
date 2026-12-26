@@ -7,67 +7,41 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0;
-      padding: 16px;
-      background: #14070b;
-      color: #fff;
-    }
+    body { margin: 0; padding: 14px; background: #14070b; color: #fff; }
     .card {
-      max-width: 520px;
-      margin: 0 auto;
-      background: #230c13;
-      border: 1px solid #4d1928;
-      border-radius: 16px;
-      padding: 16px;
+      max-width: 540px; margin: 0 auto; background: #230c13;
+      border: 1px solid #4d1928; border-radius: 16px; padding: 14px;
     }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
     .title { font-size: 18px; font-weight: 700; }
     .status { font-size: 12px; color: #ffb3c6; }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .box {
-      background: #33111b;
-      border: 1px solid #632235;
-      border-radius: 12px;
-      padding: 12px;
-      text-align: right;
-      color: #fff;
-      cursor: pointer;
-      width: 100%;
+      background: #33111b; border: 1px solid #632235; border-radius: 12px;
+      padding: 11px; text-align: right; color: #fff; cursor: pointer; width: 100%;
     }
     .box.full { grid-column: 1 / -1; }
     .label { font-size: 12px; color: #e5a3b5; margin-bottom: 4px; }
     .value { font-size: 14px; font-weight: 600; word-break: break-word; }
-    .refresh-btn {
-      margin-top: 14px;
-      width: 100%;
-      padding: 12px;
-      border: 0;
-      border-radius: 12px;
-      background: #d91b4c;
-      color: #fff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
+    .actions { display: flex; gap: 8px; margin-top: 12px; }
+    button.btn {
+      flex: 1; padding: 11px; border: 0; border-radius: 12px;
+      background: #d91b4c; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
     }
-    .refresh-btn:active { opacity: 0.85; }
+    button.btn.secondary { background: #4a1827; }
+    .diag {
+      margin-top: 12px; background: #0c0407; border: 1px solid #592030;
+      border-radius: 12px; padding: 10px; font-size: 12px; line-height: 1.5;
+      color: #ffd6e0; white-space: pre-wrap; word-break: break-word;
+      direction: ltr; text-align: left;
+    }
   </style>
 </head>
 <body>
   <div class="card">
     <div class="header">
       <div class="title">SHADOW HACK</div>
-      <div class="status" id="statusText">جاري التحميل...</div>
+      <div class="status" id="statusText">جاري الفحص...</div>
     </div>
 
     <div class="grid">
@@ -75,39 +49,38 @@
         <div class="label">tv1 (الجهاز)</div>
         <div class="value" id="tv1">-</div>
       </button>
-
       <button class="box" type="button" onclick="copyVal('tv2')">
         <div class="label">tv2 (الشركة)</div>
         <div class="value" id="tv2">-</div>
       </button>
-
       <button class="box" type="button" onclick="copyVal('tv3')">
         <div class="label">tv3 (إصدار أندرويد)</div>
         <div class="value" id="tv3">-</div>
       </button>
-
       <button class="box" type="button" onclick="copyVal('tv4')">
         <div class="label">tv4 (الحالة)</div>
         <div class="value" id="tv4">-</div>
       </button>
-
       <button class="box" type="button" onclick="copyVal('chat_id')">
         <div class="label">Chat ID</div>
         <div class="value" id="chat_id">-</div>
       </button>
-
       <button class="box" type="button" onclick="copyVal('id')">
         <div class="label">رقم الإرسال</div>
         <div class="value" id="id">-</div>
       </button>
-
       <button class="box full" type="button" onclick="copyVal('tv5')">
         <div class="label">tv5 / الوقت</div>
         <div class="value" id="tv5">-</div>
       </button>
     </div>
 
-    <button class="refresh-btn" type="button" onclick="loadData()">تحديث البيانات</button>
+    <div class="actions">
+      <button class="btn" type="button" onclick="loadData(true)">تحديث (بالـ Chat ID)</button>
+      <button class="btn secondary" type="button" onclick="loadData(false)">فحص آخر 3 صفوف</button>
+    </div>
+
+    <div class="diag" id="diagBox">Diagnostic log...</div>
   </div>
 
   <script>
@@ -118,19 +91,25 @@
     function resolveChatId() {
       const params = new URLSearchParams(window.location.search);
       const fromQuery = params.get("chat_id");
-      if (fromQuery) return fromQuery.trim();
+      if (fromQuery && fromQuery.trim()) return { value: fromQuery.trim(), source: "query" };
 
       const tgUser = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe
         ? window.Telegram.WebApp.initDataUnsafe.user
         : null;
-      if (tgUser && tgUser.id) return String(tgUser.id);
+      if (tgUser && tgUser.id) return { value: String(tgUser.id), source: "telegram" };
 
-      return DEFAULT_CHAT_ID;
+      return { value: DEFAULT_CHAT_ID, source: "default" };
     }
 
     function setText(id, val) {
       const el = document.getElementById(id);
-      if (el) el.textContent = (val !== null && val !== undefined && String(val).trim() !== "") ? String(val) : "غير متوفر";
+      if (!el) return;
+      const s = (val === null || val === undefined) ? "" : String(val).trim();
+      el.textContent = s ? s : "غير متوفر";
+    }
+
+    function setDiag(lines) {
+      document.getElementById("diagBox").textContent = lines.join("\n");
     }
 
     function copyVal(id) {
@@ -140,15 +119,17 @@
       setText("statusText", `تم نسخ ${id}`);
     }
 
-    async function loadData() {
-      const chatId = resolveChatId();
-      setText("statusText", "جاري التحديث...");
+    async function loadData(filterByChat = true) {
+      const chatInfo = resolveChatId();
+      setText("statusText", "جاري التحقق...");
 
-      const url =
-        `${SUPABASE_URL}/rest/v1/user_submissions` +
-        `?chat_id=eq.${encodeURIComponent(chatId)}` +
-        `&select=id,chat_id,tv1,tv2,tv3,tv4,tv5,created_at` +
-        `&order=id.desc&limit=1`;
+      const base = `${SUPABASE_URL}/rest/v1/user_submissions`;
+      const query = filterByChat
+        ? `?chat_id=eq.${encodeURIComponent(chatInfo.value)}&select=id,chat_id,tv1,tv2,tv3,tv4,tv5,created_at&order=id.desc&limit=1`
+        : `?select=id,chat_id,tv1,tv2,tv3,tv4,tv5,created_at&order=id.desc&limit=3`;
+
+      const url = base + query;
+      const startedAt = new Date().toISOString();
 
       try {
         const res = await fetch(url, {
@@ -159,17 +140,31 @@
           },
         });
 
+        const rawText = await res.text();
+        let rows = [];
+        try { rows = JSON.parse(rawText); } catch (_) { rows = null; }
+
+        const diag = [
+          `time: ${startedAt}`,
+          `mode: ${filterByChat ? "by_chat_id" : "latest_3_rows"}`,
+          `chat_id: ${chatInfo.value} (${chatInfo.source})`,
+          `url_href: ${window.location.href}`,
+          `http_status: ${res.status} ${res.ok ? "OK" : "ERR"}`,
+          `rows_count: ${Array.isArray(rows) ? rows.length : "non-json"}`,
+        ];
+
         if (!res.ok) {
-          const errText = await res.text();
           setText("statusText", `خطأ ${res.status}`);
-          console.error(errText);
+          diag.push(`body: ${rawText.slice(0, 600)}`);
+          setDiag(diag);
           return;
         }
 
-        const rows = await res.json();
         if (!Array.isArray(rows) || rows.length === 0) {
-          setText("statusText", "لا توجد بيانات");
+          setText("statusText", filterByChat ? "لا توجد بيانات لهذا ID" : "الجدول فارغ");
           ["id", "chat_id", "tv1", "tv2", "tv3", "tv4", "tv5"].forEach((k) => setText(k, "-"));
+          diag.push("hint: اضغط (فحص آخر 3 صفوف) لتعرف هل الصف اتسجل بـ chat_id مختلف أم لا.");
+          setDiag(diag);
           return;
         }
 
@@ -182,9 +177,19 @@
         setText("tv4", row.tv4);
         setText("tv5", row.tv5 || row.created_at);
         setText("statusText", "تم التحديث ✅");
+
+        diag.push(`latest_row_chat_id: ${row.chat_id}`);
+        diag.push(`sample: ${JSON.stringify(rows).slice(0, 500)}`);
+        setDiag(diag);
       } catch (err) {
-        setText("statusText", "تعذر الاتصال");
-        console.error(err);
+        setText("statusText", "فشل الاتصال");
+        setDiag([
+          `time: ${startedAt}`,
+          `chat_id: ${chatInfo.value} (${chatInfo.source})`,
+          `error_name: ${err?.name || "Error"}`,
+          `error_message: ${err?.message || String(err)}`,
+          `hint: لو شغال VPN أو حظر CORS/TLS جرب فتح الصفحة في Chrome مباشرة.`,
+        ]);
       }
     }
 
@@ -193,7 +198,7 @@
       window.Telegram.WebApp.expand();
     }
 
-    loadData();
+    loadData(true);
   </script>
 </body>
 </html>
