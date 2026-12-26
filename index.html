@@ -113,6 +113,7 @@
   </div>
 
   <script>
+    // ====== إعدادات الاتصال بـ Supabase ======
     const SUPABASE_URL = "https://ajfayvvsbabgynatmiwe.supabase.co";
     const SUPABASE_KEY = "sb_publishable_CrfjWkqp-rjCRBgJYaUaxQ_zJsin_-9";
     const DEFAULT_CHAT_ID = "6824501218";
@@ -156,6 +157,7 @@
       setText("statusText", `تم نسخ ${id}`);
     }
 
+    // ====== كود استقبال البيانات من Supabase ======
     async function loadData() {
       const chatId = resolveChatId();
       setText("statusText", "جاري التحديث...");
