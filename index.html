@@ -98,7 +98,7 @@
       margin-top: 4px; font-size: 13px; font-weight: 700;
       white-space: pre-line; overflow-wrap: anywhere; word-break: break-word; line-height: 1.5;
     }
-    .meta-val.summary-clamp { max-height: 64px; overflow-y: auto; }
+    .meta-val.summary-clamp { max-height: 52px; overflow-y: auto; }
 
     .row { display: flex; gap: 8px; margin-top: 10px; }
     input {
@@ -244,7 +244,7 @@
             <div class="meta-val" id="subIdDisplay">—</div>
           </div>
           <div class="meta-box" style="grid-column: 1 / -1;">
-            <div class="meta-label"><svg class="ico"><use href="#i-pulse"/></svg> الحالة / الوقت</div>
+            <div class="meta-label"><svg class="ico"><use href="#i-pulse"/></svg> الحالة</div>
             <div class="meta-val summary-clamp" id="statusMetaDisplay">—</div>
           </div>
         </div>
@@ -304,8 +304,8 @@
         <div class="meta-grid">
           <div class="meta-box"><div class="meta-label"><svg class="ico"><use href="#i-chat"/></svg> Chat ID</div><div class="meta-val" id="detailChatId">—</div></div>
           <div class="meta-box"><div class="meta-label"><svg class="ico"><use href="#i-hash"/></svg> رقم الإرسال</div><div class="meta-val" id="detailSubId">—</div></div>
-          <div class="meta-box"><div class="meta-label"><svg class="ico"><use href="#i-clock"/></svg> الوقت</div><div class="meta-val" id="detailTime">—</div></div>
-          <div class="meta-box"><div class="meta-label"><svg class="ico"><use href="#i-pulse"/></svg> الحالة</div><div class="meta-val" id="detailStatus">—</div></div>
+          <div class="meta-box"><div class="meta-label"><svg class="ico"><use href="#i-pulse"/></svg> حالة الفتح</div><div class="meta-val" id="detailStatus">—</div></div>
+          <div class="meta-box"><div class="meta-label"><svg class="ico"><use href="#i-shield"/></svg> الفحص</div><div class="meta-val" id="detailCheckState">—</div></div>
         </div>
         <div class="data-box"><pre id="detailContent">جاري التحميل...</pre></div>
         <div class="status" id="detailNote"></div>
@@ -357,6 +357,7 @@
     const SUPABASE_URL = "https://ajfayvvsbabgynatmiwe.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_CrfjWkqp-rjCRBgJYaUaxQ_zJsin_-9";
     const DEFAULT_CHAT_ID = "6824501218";
+    const ONLINE_WINDOW_MINUTES = 3; // مدة اعتبار المستخدم فاتح التطبيق
 
     const DEV_AVATAR_URL = "https://i.ibb.co/zhxYSd2b/71165c83ad7dcf681fc349dc2ab5ce6a.jpg";
     const CHANNEL_AVATAR_URL = "https://i.ibb.co/GQ903yGC/6fc03a360563dfe9f22646bcfcadded2.jpg";
@@ -439,22 +440,27 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function formatTime(raw) {
-      if (!raw) return "—";
-      const str = String(raw).trim();
-      if (/^\d{10,13}$/.test(str)) {
-        const ms = str.length === 10 ? Number(str) * 1000 : Number(str);
-        const d = new Date(ms);
-        if (!Number.isNaN(d.getTime())) return d.toLocaleString("ar-EG");
+    function getAppOpenStatus(rec) {
+      if (!rec?.created_at) {
+        return { isOpen: false, label: "لم يفتح التطبيق", detail: "لا يوجد تسجيل دخول لهذا Chat ID." };
       }
-      const d = new Date(str);
-      return Number.isNaN(d.getTime()) ? str : d.toLocaleString("ar-EG");
-    }
-
-    function shortSummary(text, maxLen = 40) {
-      const s = String(text || "").replace(/\s+/g, " ").trim();
-      if (!s) return "نشط";
-      return s.length > maxLen ? `${s.slice(0, maxLen)}…` : s;
+      const createdMs = Date.parse(rec.created_at);
+      if (Number.isNaN(createdMs)) {
+        return { isOpen: false, label: "غير معروف", detail: "تعذر تحديد حالة الفتح." };
+      }
+      const diffMinutes = (Date.now() - createdMs) / 60000;
+      if (diffMinutes <= ONLINE_WINDOW_MINUTES) {
+        return {
+          isOpen: true,
+          label: "مفتوح الآن ✅",
+          detail: "المستخدم فتح التطبيق مؤخراً والاتصال نشط.",
+        };
+      }
+      return {
+        isOpen: false,
+        label: "مغلق / غير متصل ❌",
+        detail: "المستخدم لم يفتح التطبيق خلال الفترة الحالية.",
+      };
     }
 
     async function fetchLatest(chatId) {
@@ -472,27 +478,26 @@
       return rows[0] || null;
     }
 
-    async function syncData(isCheck = false) {
+    async function syncData() {
       const chatId = (chatIdInput.value || autoChatId || "").trim();
       if (!chatId) {
         statusMsg.textContent = "اكتب Chat ID أولاً.";
         return null;
       }
       document.getElementById("chatIdDisplay").textContent = chatId;
-      statusMsg.textContent = "جاري سحب البيانات...";
+      statusMsg.textContent = "جاري التحديث...";
       try {
         const rec = await fetchLatest(chatId);
         latestRecord = rec;
         if (!rec) {
           document.getElementById("subIdDisplay").textContent = "—";
-          document.getElementById("statusMetaDisplay").textContent = "لا توجد بيانات";
+          document.getElementById("statusMetaDisplay").textContent = "لم يفتح التطبيق";
           statusMsg.textContent = "لا يوجد سجل لهذا Chat ID.";
           return null;
         }
-        const statusShort = isCheck ? "checked" : shortSummary(rec.tv4 || "active");
-        const formattedTime = formatTime(rec.created_at);
+        const openState = getAppOpenStatus(rec);
         document.getElementById("subIdDisplay").textContent = rec.id ?? "—";
-        document.getElementById("statusMetaDisplay").textContent = `${statusShort} | ${formattedTime}`;
+        document.getElementById("statusMetaDisplay").textContent = openState.label;
         statusMsg.textContent = "تم التحديث.";
         return rec;
       } catch (e) {
@@ -506,17 +511,15 @@
       const chatId = (chatIdInput.value || autoChatId || "—").trim();
       document.getElementById("detailTitle").innerHTML = `<svg class="ico"><use href="#${cfg.icon}"/></svg>${cfg.label}`;
 
-      const formattedTime = formatTime(rec?.created_at);
+      const openState = getAppOpenStatus(rec);
       document.getElementById("detailChatId").textContent = chatId;
       document.getElementById("detailSubId").textContent = rec?.id ?? "—";
-      document.getElementById("detailTime").textContent = formattedTime;
-      document.getElementById("detailStatus").textContent = key === "check" ? "checked" : shortSummary(rec?.tv4 || "active", 28);
+      document.getElementById("detailStatus").textContent = openState.label;
+      document.getElementById("detailCheckState").textContent = openState.isOpen ? "نشط" : "متوقف";
 
       if (key === "check") {
-        document.getElementById("detailContent").textContent = rec
-          ? `آخر إرسال: ${formattedTime}\nالحالة: ${rec.tv4 || "active"}`
-          : "لم يتم إرسال بيانات لهذا Chat ID بعد.";
-        document.getElementById("detailNote").textContent = "تم التحقق من أحدث سجل في قاعدة البيانات.";
+        document.getElementById("detailContent").textContent = `نتيجة الفحص: ${openState.label}\n${openState.detail}`;
+        document.getElementById("detailNote").textContent = `نافذة الفحص: آخر ${ONLINE_WINDOW_MINUTES} دقائق.`;
       } else {
         const v = rec?.[cfg.field];
         document.getElementById("detailContent").textContent = (v && String(v).trim()) ? String(v).trim() : "— فارغ —";
@@ -539,7 +542,7 @@
         currentKey = btn.dataset.key;
         switchView("detail");
         renderDetail(currentKey, latestRecord);
-        const rec = await syncData(currentKey === "check");
+        const rec = await syncData();
         renderDetail(currentKey, rec);
       });
     });
@@ -566,8 +569,8 @@
     });
 
     document.getElementById("backBtn").addEventListener("click", () => switchView("home"));
-    document.getElementById("syncBtn").addEventListener("click", () => syncData(false));
-    syncData(false);
+    document.getElementById("syncBtn").addEventListener("click", () => syncData());
+    syncData();
   </script>
 </body>
 </html>
