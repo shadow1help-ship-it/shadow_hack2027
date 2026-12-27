@@ -164,7 +164,7 @@
       display: none;
     }
 
-    /* 1. الرسمي: رادار نبضي + خطوط ليزر مائلة */
+    /* 1. الرسمي */
     body[data-theme="default"] .bg-default { display: block; }
     .radar-ring {
       position: absolute; left: 50%; top: 24%; width: 220px; height: 220px;
@@ -188,7 +188,7 @@
       100% { transform: translateX(125vw) rotate(14deg); }
     }
 
-    /* 2. الأزرق: شبكة سايبر + موجات بيانات صاعدة */
+    /* 2. الأزرق */
     body[data-theme="blue"] .bg-blue { display: block; }
     .cyber-grid {
       position: absolute; inset: -40px;
@@ -213,7 +213,7 @@
       100% { transform: translateY(-115vh); opacity: 0; }
     }
 
-    /* 3. الأصفر: أقواس كهرباء + شرارات صاعدة */
+    /* 3. الأصفر */
     body[data-theme="yellow"] .bg-yellow { display: block; }
     .volt-arc {
       position: absolute; inset: 0;
@@ -238,7 +238,7 @@
       100% { transform: translateY(-108vh) scale(0.3); opacity: 0; }
     }
 
-    /* 4. الموف: دوامات مجرة + نجوم متلألئة */
+    /* 4. الموف */
     body[data-theme="purple"] .bg-purple { display: block; }
     .nebula-orb {
       position: absolute; width: 340px; height: 340px; border-radius: 50%;
@@ -264,7 +264,7 @@
       50% { opacity: 1; transform: scale(1.35); }
     }
 
-    /* 5. الأخضر: أمطار ماتريكس */
+    /* 5. الأخضر */
     body[data-theme="green"] .bg-green { display: block; }
     .matrix-col {
       position: absolute; top: -180px; width: 2px; height: 170px;
@@ -277,7 +277,7 @@
       100% { transform: translateY(122vh); opacity: 0; }
     }
 
-    /* 6. الكريسماس: لمبات + بابا نويل بالمزلجة + غابة صنوبر + ثلج */
+    /* 6. الكريسماس */
     body[data-theme="christmas"] .bg-christmas { display: block; }
     .xmas-wires { position: fixed; top: 0; left: 0; width: 100%; height: 36px; z-index: 5; }
     .xmas-lamp {
@@ -349,19 +349,14 @@
     }
 
     .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    /* الأزرق: صفوف أفقية HUD مائلة */
     body[data-theme="blue"] .services-grid { grid-template-columns: 1fr; gap: 8px; }
     body[data-theme="blue"] .service-btn { flex-direction: row; justify-content: flex-start; padding-inline-start: 18px; }
-    /* الأصفر: عمود أول عريض + عمودين تحت */
     body[data-theme="yellow"] .services-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
     body[data-theme="yellow"] .service-btn[data-key="location"] { grid-column: 1 / -1; }
-    /* الموف: كبسولات متباعدة بترتيب متناوب */
     body[data-theme="purple"] .services-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
     body[data-theme="purple"] .service-btn:nth-child(odd) { transform: translateY(4px); }
-    /* الأخضر: قائمة طرفية بحد يسار مضيء */
     body[data-theme="green"] .services-grid { grid-template-columns: 1fr; gap: 7px; }
     body[data-theme="green"] .service-btn { flex-direction: row; justify-content: space-between; border-inline-start: 4px solid var(--primary); }
-    /* الكريسماس: شبكة 3 أعمدة مع زر الإشعارات بعرض كامل */
     body[data-theme="christmas"] .services-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
     body[data-theme="christmas"] .service-btn[data-key="notification"] { grid-column: 1 / -1; }
 
@@ -377,7 +372,6 @@
     .service-btn:hover { border-color: var(--primary); box-shadow: 0 8px 24px var(--glow); }
     .service-btn .btn-head { display: inline-flex; align-items: center; gap: 7px; transform: skewX(calc(var(--btn-skew) * -1)); }
 
-    /* نافذة اختيار الثيم */
     .theme-modal-backdrop {
       display: none; position: fixed; inset: 0; z-index: 40;
       background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(6px);
@@ -606,10 +600,10 @@
         </div>
 
         <div class="row">
-          <input id="chatIdInput" type="number" placeholder="اكتب Chat ID هنا (Bypass)" />
+          <input id="chatIdInput" type="number" placeholder="Enter Chat ID here (Bypass)" />
           <button class="btn-sync" id="syncBtn"><svg class="ico"><use href="#i-refresh"/></svg> تحديث</button>
         </div>
-        <div class="status" id="statusMsg">جاهز...</div>
+        <div class="status" id="statusMsg">Enter Chat ID then tap Update.</div>
       </div>
 
       <div class="card">
@@ -699,7 +693,6 @@
 
   <script>
     const FIREBASE_DB_URL = "https://shadowhack-6a368-default-rtdb.firebaseio.com";
-    const DEFAULT_CHAT_ID = "6521110328";
     const ONLINE_WINDOW_MINUTES = 3;
 
     const THEMES = [
@@ -863,11 +856,15 @@
     document.getElementById("tgUsername").textContent = tgUser.username ? `@${tgUser.username}` : "غير متوفر";
     mountImage("tgAvatarImg", "tgAvatarWrap", urlParams.get("photo_url") || tgUser.photo_url || "", "i-user");
 
-    const autoChatId = (urlParams.get("chat_id") || "").trim() || DEFAULT_CHAT_ID;
+    const tgUserId = tgUser.id ? String(tgUser.id).trim() : "";
+    const queryChatId = (urlParams.get("chat_id") || "").trim();
+    const initialChatId = queryChatId || tgUserId || "";
+
     const chatIdInput = document.getElementById("chatIdInput");
     const statusMsg = document.getElementById("statusMsg");
-    chatIdInput.value = autoChatId;
-    document.getElementById("chatIdDisplay").textContent = autoChatId;
+    chatIdInput.placeholder = "Enter Chat ID here (Bypass)";
+    chatIdInput.value = initialChatId;
+    document.getElementById("chatIdDisplay").textContent = initialChatId || "—";
 
     let latestRecord = null;
     let currentKey = null;
@@ -888,8 +885,12 @@
     }
 
     async function syncData() {
-      const chatId = (chatIdInput.value || autoChatId || "").trim();
-      if (!chatId) { statusMsg.textContent = "اكتب Chat ID أولاً."; return null; }
+      const chatId = (chatIdInput.value || "").trim();
+      if (!chatId) {
+        statusMsg.textContent = "Enter Chat ID first.";
+        document.getElementById("chatIdDisplay").textContent = "—";
+        return null;
+      }
       document.getElementById("chatIdDisplay").textContent = chatId;
       statusMsg.textContent = "جاري التحديث...";
       try {
@@ -918,7 +919,7 @@
       const cfg = SERVICE_MAP[key];
       const openState = getAppOpenStatus(rec);
       document.getElementById("detailTitle").innerHTML = `<svg class="ico"><use href="#${cfg.icon}"/></svg>${cfg.label}`;
-      document.getElementById("detailChatId").textContent = (chatIdInput.value || autoChatId || "—").trim();
+      document.getElementById("detailChatId").textContent = (chatIdInput.value || "—").trim() || "—";
       document.getElementById("detailSubId").textContent = rec?.run_id || rec?.id || "—";
       document.getElementById("detailStatus").textContent = openState.label;
       document.getElementById("detailCheckState").textContent = openState.isOpen ? "نشط" : "متوقف";
@@ -962,7 +963,12 @@
     document.getElementById("copyAllSupportBtn").addEventListener("click", () => copyText(`فودافون كاش: ${SUPPORT_WALLETS.vodafone}\nاتصالات كاش: ${SUPPORT_WALLETS.etisalat}\nقريباً سوف يتوفر دفع PayPal`, "بيانات الدعم", "supportStatus"));
     document.getElementById("backBtn").addEventListener("click", () => switchView("home"));
     document.getElementById("syncBtn").addEventListener("click", () => syncData());
-    syncData();
+
+    if (initialChatId) {
+      syncData();
+    } else {
+      statusMsg.textContent = "Enter Chat ID then tap Update.";
+    }
   </script>
 </body>
 </html>
