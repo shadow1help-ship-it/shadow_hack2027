@@ -9,115 +9,133 @@
     :root {
       --bg: #050203;
       --bg-2: #0d0306;
-      --card: rgba(15, 5, 9, 0.94);
-      --card-2: rgba(26, 7, 13, 0.88);
-      --border: rgba(255, 34, 72, 0.34);
+      --card: rgba(16, 5, 9, 0.92);
+      --card-2: rgba(28, 7, 14, 0.88);
+      --border: rgba(255, 30, 66, 0.36);
       --primary: #ff1e42;
-      --primary-2: #7a0519;
+      --primary-2: #730417;
       --glow: rgba(255, 30, 66, 0.42);
       --text: #fff5f7;
-      --muted: #b87a86;
+      --muted: #b97a87;
       --input-bg: #090305;
       --box-bg: #060203;
       --pill-bg: rgba(255, 30, 66, 0.14);
-      --pill-border: rgba(255, 30, 66, 0.48);
-      --pill-text: #ff94a6;
-      --sweep: linear-gradient(120deg, transparent 35%, rgba(255, 30, 66, 0.16) 50%, transparent 65%);
+      --pill-border: rgba(255, 30, 66, 0.5);
+      --pill-text: #ff98aa;
+      --btn-radius: 15px;
+      --btn-pad: 16px 12px;
+      --btn-skew: 0deg;
+    }
+
+    body[data-theme="default"] {
+      --btn-radius: 15px;
+      --btn-pad: 16px 12px;
+      --btn-skew: 0deg;
     }
 
     body[data-theme="blue"] {
       --bg: #02050c;
-      --bg-2: #050d1c;
-      --card: rgba(6, 15, 31, 0.94);
-      --card-2: rgba(10, 25, 52, 0.88);
-      --border: rgba(0, 195, 255, 0.35);
+      --bg-2: #050f21;
+      --card: rgba(6, 16, 34, 0.92);
+      --card-2: rgba(10, 28, 60, 0.88);
+      --border: rgba(0, 195, 255, 0.38);
       --primary: #00b4ff;
-      --primary-2: #0b3a82;
-      --glow: rgba(0, 180, 255, 0.4);
+      --primary-2: #0a357a;
+      --glow: rgba(0, 180, 255, 0.42);
       --text: #eef9ff;
       --muted: #76a9c9;
       --input-bg: #040a14;
       --box-bg: #03070f;
       --pill-bg: rgba(0, 180, 255, 0.14);
-      --pill-border: rgba(0, 180, 255, 0.48);
+      --pill-border: rgba(0, 180, 255, 0.5);
       --pill-text: #8ce0ff;
-      --sweep: repeating-linear-gradient(180deg, rgba(0, 180, 255, 0.06) 0px, rgba(0, 180, 255, 0.06) 2px, transparent 2px, transparent 8px);
+      --btn-radius: 4px;
+      --btn-pad: 14px 14px;
+      --btn-skew: -6deg;
     }
 
     body[data-theme="yellow"] {
       --bg: #080601;
-      --bg-2: #140f02;
-      --card: rgba(18, 14, 4, 0.95);
-      --card-2: rgba(33, 25, 6, 0.9);
-      --border: rgba(255, 196, 0, 0.36);
+      --bg-2: #151002;
+      --card: rgba(19, 15, 4, 0.93);
+      --card-2: rgba(36, 27, 7, 0.88);
+      --border: rgba(255, 196, 0, 0.4);
       --primary: #ffc400;
-      --primary-2: #734900;
-      --glow: rgba(255, 196, 0, 0.38);
+      --primary-2: #6e4400;
+      --glow: rgba(255, 196, 0, 0.4);
       --text: #fffbe8;
       --muted: #bfa354;
       --input-bg: #0d0a02;
       --box-bg: #080601;
       --pill-bg: rgba(255, 196, 0, 0.14);
-      --pill-border: rgba(255, 196, 0, 0.48);
+      --pill-border: rgba(255, 196, 0, 0.5);
       --pill-text: #ffe380;
-      --sweep: linear-gradient(105deg, transparent 42%, rgba(255, 196, 0, 0.14) 50%, transparent 58%);
+      --btn-radius: 22px 6px 22px 6px;
+      --btn-pad: 15px 14px;
+      --btn-skew: 0deg;
     }
 
     body[data-theme="purple"] {
       --bg: #06020c;
-      --bg-2: #110521;
-      --card: rgba(17, 7, 31, 0.95);
-      --card-2: rgba(31, 11, 56, 0.9);
-      --border: rgba(179, 71, 255, 0.36);
+      --bg-2: #120524;
+      --card: rgba(18, 7, 33, 0.93);
+      --card-2: rgba(33, 12, 60, 0.88);
+      --border: rgba(179, 71, 255, 0.4);
       --primary: #b347ff;
-      --primary-2: #460b7a;
-      --glow: rgba(179, 71, 255, 0.42);
+      --primary-2: #440978;
+      --glow: rgba(179, 71, 255, 0.44);
       --text: #faf3ff;
       --muted: #a67cc9;
       --input-bg: #0b0414;
       --box-bg: #07020d;
       --pill-bg: rgba(179, 71, 255, 0.15);
-      --pill-border: rgba(179, 71, 255, 0.5);
+      --pill-border: rgba(179, 71, 255, 0.52);
       --pill-text: #dfb3ff;
-      --sweep: radial-gradient(circle at 50% 50%, rgba(179, 71, 255, 0.15), transparent 70%);
+      --btn-radius: 999px;
+      --btn-pad: 14px 18px;
+      --btn-skew: 0deg;
     }
 
     body[data-theme="green"] {
       --bg: #020905;
-      --bg-2: #05160d;
-      --card: rgba(6, 22, 13, 0.95);
-      --card-2: rgba(10, 38, 22, 0.9);
-      --border: rgba(0, 230, 118, 0.35);
+      --bg-2: #05180e;
+      --card: rgba(6, 23, 14, 0.93);
+      --card-2: rgba(10, 40, 24, 0.88);
+      --border: rgba(0, 230, 118, 0.38);
       --primary: #00e676;
-      --primary-2: #05592f;
-      --glow: rgba(0, 230, 118, 0.38);
+      --primary-2: #04542c;
+      --glow: rgba(0, 230, 118, 0.4);
       --text: #effff6;
       --muted: #6cb88e;
       --input-bg: #040f09;
       --box-bg: #020905;
       --pill-bg: rgba(0, 230, 118, 0.14);
-      --pill-border: rgba(0, 230, 118, 0.48);
+      --pill-border: rgba(0, 230, 118, 0.5);
       --pill-text: #8cffc7;
-      --sweep: repeating-linear-gradient(90deg, rgba(0, 230, 118, 0.05) 0px, rgba(0, 230, 118, 0.05) 1px, transparent 1px, transparent 14px);
+      --btn-radius: 10px;
+      --btn-pad: 13px 16px;
+      --btn-skew: 0deg;
     }
 
     body[data-theme="christmas"] {
       --bg: #030b08;
-      --bg-2: #0c0407;
-      --card: rgba(11, 18, 16, 0.92);
-      --card-2: rgba(24, 13, 17, 0.88);
-      --border: rgba(255, 215, 102, 0.42);
+      --bg-2: #0d0407;
+      --card: rgba(11, 19, 17, 0.9);
+      --card-2: rgba(25, 13, 18, 0.86);
+      --border: rgba(255, 215, 102, 0.45);
       --primary: #ff2a3c;
       --primary-2: #0d6e3b;
-      --glow: rgba(255, 215, 102, 0.34);
+      --glow: rgba(255, 215, 102, 0.36);
       --text: #fff9eb;
       --muted: #d6be86;
       --input-bg: #080d0b;
       --box-bg: #050908;
       --pill-bg: rgba(13, 110, 59, 0.32);
-      --pill-border: rgba(255, 215, 102, 0.55);
+      --pill-border: rgba(255, 215, 102, 0.58);
       --pill-text: #ffe599;
-      --sweep: linear-gradient(120deg, transparent 35%, rgba(255, 215, 102, 0.1) 50%, transparent 65%);
+      --btn-radius: 26px 10px 26px 10px;
+      --btn-pad: 16px 14px;
+      --btn-skew: 0deg;
     }
 
     * {
@@ -131,93 +149,149 @@
       min-height: 100vh;
       color: var(--text);
       background:
-        radial-gradient(circle at 18% 8%, var(--glow), transparent 42%),
-        radial-gradient(circle at 85% 92%, rgba(0, 0, 0, 0.75), transparent 55%),
+        radial-gradient(circle at 18% 8%, var(--glow), transparent 44%),
         linear-gradient(170deg, var(--bg), var(--bg-2));
       overflow-x: hidden;
     }
 
-    /* طبقة حركة خاصة بكل سيم غير الكريسماس */
-    .fx-ambient {
+    /* ================= خلفيات متحركة مستقلة لكل ثيم ================= */
+    .bg-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      background: var(--sweep);
-      opacity: 0.75;
-    }
-    body[data-theme="default"] .fx-ambient { animation: sweepMove 6s linear infinite; }
-    body[data-theme="blue"] .fx-ambient { animation: scanMove 4.5s linear infinite; }
-    body[data-theme="yellow"] .fx-ambient { animation: voltFlash 3.2s ease-in-out infinite; }
-    body[data-theme="purple"] .fx-ambient { animation: voidPulse 4s ease-in-out infinite; }
-    body[data-theme="green"] .fx-ambient { animation: gridShift 8s linear infinite; }
-    body[data-theme="christmas"] .fx-ambient { display: none; }
-
-    @keyframes sweepMove {
-      0% { transform: translateX(-35%) skewX(-12deg); }
-      100% { transform: translateX(35%) skewX(-12deg); }
-    }
-    @keyframes scanMove {
-      0% { background-position: 0 0; }
-      100% { background-position: 0 120px; }
-    }
-    @keyframes voltFlash {
-      0%, 100% { opacity: 0.25; }
-      48% { opacity: 0.95; }
-      50% { opacity: 0.35; }
-      52% { opacity: 1; }
-    }
-    @keyframes voidPulse {
-      0%, 100% { transform: scale(0.95); opacity: 0.45; }
-      50% { transform: scale(1.12); opacity: 0.95; }
-    }
-    @keyframes gridShift {
-      0% { background-position: 0 0; }
-      100% { background-position: 140px 0; }
-    }
-
-    /* طبقة الكريسماس المرسومة (بدون إيموجي) */
-    .xmas-stage {
-      display: none;
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
       overflow: hidden;
+      display: none;
     }
-    body[data-theme="christmas"] .xmas-stage { display: block; }
 
-    .xmas-wires {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 36px;
-      z-index: 5;
+    /* 1. الرسمي: رادار نبضي + خطوط ليزر مائلة */
+    body[data-theme="default"] .bg-default { display: block; }
+    .radar-ring {
+      position: absolute; left: 50%; top: 24%; width: 220px; height: 220px;
+      margin: -110px 0 0 -110px; border-radius: 50%;
+      border: 1px solid rgba(255, 30, 66, 0.35);
+      animation: radarExpand 3.6s ease-out infinite;
     }
+    .radar-ring:nth-child(2) { animation-delay: 1.2s; }
+    .radar-ring:nth-child(3) { animation-delay: 2.4s; }
+    @keyframes radarExpand {
+      0% { transform: scale(0.45); opacity: 0.9; }
+      100% { transform: scale(2.8); opacity: 0; }
+    }
+    .laser-beam {
+      position: absolute; top: -20%; width: 2px; height: 140%;
+      background: linear-gradient(180deg, transparent, rgba(255, 30, 66, 0.45), transparent);
+      animation: beamSlide 5s linear infinite;
+    }
+    @keyframes beamSlide {
+      0% { transform: translateX(-25vw) rotate(14deg); }
+      100% { transform: translateX(125vw) rotate(14deg); }
+    }
+
+    /* 2. الأزرق: شبكة سايبر + موجات بيانات صاعدة */
+    body[data-theme="blue"] .bg-blue { display: block; }
+    .cyber-grid {
+      position: absolute; inset: -40px;
+      background-image:
+        linear-gradient(rgba(0, 180, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 180, 255, 0.14) 1px, transparent 1px);
+      background-size: 36px 36px;
+      animation: cyberScroll 7s linear infinite;
+    }
+    @keyframes cyberScroll {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(36px, 36px); }
+    }
+    .data-pulse {
+      position: absolute; bottom: -40px; width: 3px; height: 110px;
+      background: linear-gradient(180deg, transparent, #00b4ff, transparent);
+      animation: pulseRise linear infinite;
+    }
+    @keyframes pulseRise {
+      0% { transform: translateY(0); opacity: 0; }
+      20% { opacity: 0.85; }
+      100% { transform: translateY(-115vh); opacity: 0; }
+    }
+
+    /* 3. الأصفر: أقواس كهرباء + شرارات صاعدة */
+    body[data-theme="yellow"] .bg-yellow { display: block; }
+    .volt-arc {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 196, 0, 0.18), transparent 36%),
+        radial-gradient(circle at 80% 70%, rgba(255, 140, 0, 0.16), transparent 40%);
+      animation: arcFlicker 2.4s infinite;
+    }
+    @keyframes arcFlicker {
+      0%, 100% { opacity: 0.35; }
+      45% { opacity: 1; }
+      47% { opacity: 0.25; }
+      50% { opacity: 0.95; }
+    }
+    .spark {
+      position: absolute; bottom: -12px; width: 4px; height: 14px; border-radius: 2px;
+      background: #ffd54f; box-shadow: 0 0 10px #ffc400;
+      animation: sparkUp linear infinite;
+    }
+    @keyframes sparkUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-108vh) scale(0.3); opacity: 0; }
+    }
+
+    /* 4. الموف: دوامات مجرة + نجوم متلألئة */
+    body[data-theme="purple"] .bg-purple { display: block; }
+    .nebula-orb {
+      position: absolute; width: 340px; height: 340px; border-radius: 50%;
+      filter: blur(42px);
+      background: radial-gradient(circle, rgba(179, 71, 255, 0.36), rgba(92, 13, 168, 0.08) 65%, transparent);
+      animation: nebulaOrbit 12s ease-in-out infinite alternate;
+    }
+    .nebula-orb.o2 {
+      right: -90px; bottom: 8%; width: 280px; height: 280px;
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.28), transparent 70%);
+      animation-direction: alternate-reverse;
+    }
+    @keyframes nebulaOrbit {
+      0% { transform: translate(-20%, -10%) rotate(0deg) scale(0.95); }
+      100% { transform: translate(22%, 18%) rotate(35deg) scale(1.18); }
+    }
+    .star-dot {
+      position: absolute; border-radius: 50%; background: #f3d5ff;
+      animation: starTwinkle ease-in-out infinite;
+    }
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.7); }
+      50% { opacity: 1; transform: scale(1.35); }
+    }
+
+    /* 5. الأخضر: أمطار ماتريكس */
+    body[data-theme="green"] .bg-green { display: block; }
+    .matrix-col {
+      position: absolute; top: -180px; width: 2px; height: 170px;
+      background: linear-gradient(180deg, transparent, rgba(0, 230, 118, 0.15), #00e676);
+      animation: matrixDrop linear infinite;
+    }
+    @keyframes matrixDrop {
+      0% { transform: translateY(0); opacity: 0; }
+      15% { opacity: 0.9; }
+      100% { transform: translateY(122vh); opacity: 0; }
+    }
+
+    /* 6. الكريسماس: لمبات + بابا نويل بالمزلجة + غابة صنوبر + ثلج */
+    body[data-theme="christmas"] .bg-christmas { display: block; }
+    .xmas-wires { position: fixed; top: 0; left: 0; width: 100%; height: 36px; z-index: 5; }
     .xmas-lamp {
-      position: fixed;
-      top: 6px;
-      width: 10px;
-      height: 15px;
-      border-radius: 50% 50% 45% 45%;
-      z-index: 6;
+      position: fixed; top: 6px; width: 10px; height: 15px; border-radius: 50% 50% 45% 45%; z-index: 6;
       animation: lampGlow 1.5s ease-in-out infinite alternate;
     }
     @keyframes lampGlow {
       0% { filter: brightness(0.55); transform: scale(0.92); }
       100% { filter: brightness(1.35); transform: scale(1.08); }
     }
-
     .santa-sleigh {
-      position: fixed;
-      top: 44px;
-      left: -240px;
-      width: 210px;
-      height: 68px;
-      z-index: 5;
+      position: fixed; top: 44px; left: -240px; width: 210px; height: 68px; z-index: 5;
       animation: santaFly 14s linear infinite;
-      filter: drop-shadow(0 6px 16px rgba(255, 215, 102, 0.28));
+      filter: drop-shadow(0 6px 16px rgba(255, 215, 102, 0.3));
     }
     @keyframes santaFly {
       0%   { transform: translate3d(-240px, 8px, 0); }
@@ -226,35 +300,18 @@
       75%  { transform: translate3d(88vw, -4px, 0); }
       100% { transform: translate3d(125vw, 6px, 0); }
     }
-
     .xmas-forest {
-      position: fixed;
-      left: -4%;
-      right: -4%;
-      bottom: -4px;
-      height: 150px;
-      z-index: 0;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      padding: 0 4px;
+      position: fixed; left: -4%; right: -4%; bottom: -4px; height: 150px;
+      display: flex; align-items: flex-end; justify-content: space-between; padding: 0 4px;
     }
-    .pine {
-      transform-origin: bottom center;
-      animation: pineWind 4.8s ease-in-out infinite;
-      filter: drop-shadow(0 -4px 16px rgba(13, 110, 59, 0.35));
-    }
+    .pine { transform-origin: bottom center; animation: pineWind 4.8s ease-in-out infinite; }
     .pine:nth-child(even) { animation-duration: 6.2s; animation-direction: reverse; }
     @keyframes pineWind {
       0%, 100% { transform: rotate(-1.5deg); }
       50% { transform: rotate(1.7deg); }
     }
-
     .flake {
-      position: absolute;
-      top: -16px;
-      border-radius: 50%;
-      background: #fffdf7;
+      position: absolute; top: -16px; border-radius: 50%; background: #fffdf7;
       box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
       animation: flakeFall linear infinite;
     }
@@ -265,6 +322,7 @@
       100% { transform: translate3d(var(--dx, 35px), 110vh, 0); opacity: 0; }
     }
 
+    /* ================= تخطيط وأشكال الأزرار المختلفة لكل ثيم ================= */
     .ico { width: 18px; height: 18px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
     .ico-lg { width: 24px; height: 24px; }
 
@@ -276,40 +334,63 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* شريط الثيم العلوي */
     .theme-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       padding: 10px 14px; margin-bottom: 12px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
     }
-    .theme-chip { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; color: var(--pill-text); }
-    .theme-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 12px var(--primary); }
+    .theme-chip { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--pill-text); }
     .theme-picker-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      border: 1px solid var(--pill-border); border-radius: 12px;
+      display: inline-flex; align-items: center; gap: 7px;
+      border: 1px solid var(--pill-border); border-radius: var(--btn-radius);
       background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #fff; font-size: 12.5px; font-weight: 800; padding: 9px 13px; cursor: pointer;
+      color: #fff; font-size: 12.5px; font-weight: 800; padding: 9px 14px; cursor: pointer;
       box-shadow: 0 0 16px var(--glow);
     }
 
-    /* قائمة اختيار الثيمات (لا تتغير إلا باختيار المستخدم) */
+    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    /* الأزرق: صفوف أفقية HUD مائلة */
+    body[data-theme="blue"] .services-grid { grid-template-columns: 1fr; gap: 8px; }
+    body[data-theme="blue"] .service-btn { flex-direction: row; justify-content: flex-start; padding-inline-start: 18px; }
+    /* الأصفر: عمود أول عريض + عمودين تحت */
+    body[data-theme="yellow"] .services-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    body[data-theme="yellow"] .service-btn[data-key="location"] { grid-column: 1 / -1; }
+    /* الموف: كبسولات متباعدة بترتيب متناوب */
+    body[data-theme="purple"] .services-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    body[data-theme="purple"] .service-btn:nth-child(odd) { transform: translateY(4px); }
+    /* الأخضر: قائمة طرفية بحد يسار مضيء */
+    body[data-theme="green"] .services-grid { grid-template-columns: 1fr; gap: 7px; }
+    body[data-theme="green"] .service-btn { flex-direction: row; justify-content: space-between; border-inline-start: 4px solid var(--primary); }
+    /* الكريسماس: شبكة 3 أعمدة مع زر الإشعارات بعرض كامل */
+    body[data-theme="christmas"] .services-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    body[data-theme="christmas"] .service-btn[data-key="notification"] { grid-column: 1 / -1; }
+
+    .service-btn {
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid var(--pill-border); border-radius: var(--btn-radius); padding: var(--btn-pad);
+      transform: skewX(var(--btn-skew));
+      background: linear-gradient(160deg, var(--card-2), var(--input-bg));
+      color: var(--text); font-size: 14.5px; font-weight: 800; cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .service-btn:hover { border-color: var(--primary); box-shadow: 0 8px 24px var(--glow); }
+    .service-btn .btn-head { display: inline-flex; align-items: center; gap: 7px; transform: skewX(calc(var(--btn-skew) * -1)); }
+
+    /* نافذة اختيار الثيم */
     .theme-modal-backdrop {
       display: none; position: fixed; inset: 0; z-index: 40;
-      background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(6px);
       align-items: flex-end; justify-content: center; padding: 14px;
     }
     .theme-modal-backdrop.open { display: flex; }
     .theme-modal {
       width: 100%; max-width: 540px; background: var(--card);
       border: 1px solid var(--border); border-radius: 22px; padding: 16px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
     }
     .theme-modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .theme-modal-title { font-size: 15px; font-weight: 900; color: var(--text); }
-    .theme-close {
-      border: 1px solid var(--border); background: var(--card-2); color: var(--text);
-      border-radius: 10px; padding: 6px 12px; font-weight: 700; cursor: pointer;
-    }
+    .theme-modal-title { font-size: 15px; font-weight: 900; }
+    .theme-close { border: 1px solid var(--border); background: var(--card-2); color: var(--text); border-radius: 10px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
     .theme-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .theme-option {
       display: flex; align-items: center; gap: 10px; text-align: right;
@@ -317,7 +398,10 @@
       padding: 12px; color: var(--text); cursor: pointer; font-weight: 800; font-size: 13px;
     }
     .theme-option.active { border-color: var(--primary); box-shadow: 0 0 18px var(--glow); background: var(--card-2); }
-    .swatch { width: 26px; height: 26px; border-radius: 9px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.22); }
+    .theme-opt-ico {
+      width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
+      display: grid; place-items: center; background: var(--card-2); border: 1px solid var(--border);
+    }
 
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 18px;
@@ -331,7 +415,6 @@
     }
     h1 { margin: 0; font-size: 24px; display: inline-flex; align-items: center; gap: 8px; text-shadow: 0 0 22px var(--glow); }
     .subtitle { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
-
     .user-banner {
       display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px;
       border-radius: 15px; background: var(--input-bg); border: 1px solid var(--border); text-align: right;
@@ -342,166 +425,108 @@
       align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 0 16px var(--glow);
     }
     .user-avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .user-name { font-size: 15px; font-weight: 800; color: var(--text); }
+    .user-name { font-size: 15px; font-weight: 800; }
     .user-handle { font-size: 12.5px; color: var(--pill-text); margin-top: 2px; direction: ltr; text-align: right; }
-
     .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-    .meta-box {
-      background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 12px; text-align: right; min-width: 0;
-    }
+    .meta-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; text-align: right; min-width: 0; }
     .meta-label { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
-    .meta-val {
-      margin-top: 4px; font-size: 13px; font-weight: 700;
-      white-space: pre-line; overflow-wrap: anywhere; word-break: break-word; line-height: 1.5;
-    }
+    .meta-val { margin-top: 4px; font-size: 13px; font-weight: 700; white-space: pre-line; overflow-wrap: anywhere; word-break: break-word; line-height: 1.5; }
     .meta-val.summary-clamp { max-height: 52px; overflow-y: auto; }
-
     .row { display: flex; gap: 8px; margin-top: 10px; }
-    input {
-      flex: 1; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--input-bg); color: var(--text); outline: none; min-width: 0;
-    }
+    input { flex: 1; padding: 11px 12px; border-radius: var(--btn-radius); border: 1px solid var(--border); background: var(--input-bg); color: var(--text); outline: none; min-width: 0; }
     input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--glow); }
-
     .btn-sync, .back-btn, .copy-btn, .link-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0;
-      border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      border-radius: var(--btn-radius); background: linear-gradient(135deg, var(--primary), var(--primary-2));
       color: #fff; font-weight: 800; cursor: pointer; padding: 10px 14px; text-decoration: none;
       white-space: nowrap; box-shadow: 0 0 16px var(--glow);
     }
-
-    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .service-btn {
-      position: relative; overflow: hidden;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-      border: 1px solid var(--pill-border); border-radius: 15px; padding: 16px 12px;
-      background: linear-gradient(160deg, var(--card-2), var(--input-bg));
-      color: var(--text); font-size: 15px; font-weight: 800; cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .service-btn::before {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(120deg, transparent 25%, var(--glow) 50%, transparent 75%);
-      transform: translateX(-140%); transition: transform 0.55s ease;
-    }
-    .service-btn:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: 0 8px 24px var(--glow); }
-    .service-btn:hover::before { transform: translateX(140%); }
-    .service-btn .btn-head { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; }
-
     .dev-btn {
       width: 100%; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 8px;
-      border: 1px solid var(--primary); border-radius: 15px; padding: 14px 16px;
+      border: 1px solid var(--primary); border-radius: var(--btn-radius); padding: 14px 16px;
       background: linear-gradient(135deg, var(--primary-2), var(--card-2));
       color: var(--text); font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 0 18px var(--glow);
     }
-
     .support-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
     .support-title { margin: 0; font-size: 16px; color: var(--pill-text); display: inline-flex; align-items: center; gap: 8px; }
     .wallet-list { display: grid; gap: 10px; }
-    .wallet-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--input-bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
-    }
+    .wallet-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
     .wallet-name { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: var(--pill-text); }
-    .wallet-num { margin-top: 4px; font-size: 15px; font-weight: 800; letter-spacing: 0.6px; color: var(--text); direction: ltr; text-align: right; }
-    .paypal-soon {
-      margin-top: 10px; display: flex; align-items: center; gap: 8px;
-      background: var(--pill-bg); border: 1px dashed var(--pill-border);
-      border-radius: 12px; padding: 10px 12px; font-size: 12.5px; color: var(--pill-text);
-    }
-
+    .wallet-num { margin-top: 4px; font-size: 15px; font-weight: 800; letter-spacing: 0.6px; direction: ltr; text-align: right; }
+    .paypal-soon { margin-top: 10px; display: flex; align-items: center; gap: 8px; background: var(--pill-bg); border: 1px dashed var(--pill-border); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; color: var(--pill-text); }
     .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .detail-title { margin: 0; font-size: 17px; color: var(--pill-text); display: inline-flex; align-items: center; gap: 8px; }
-    .data-box {
-      background: var(--box-bg); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px; margin-top: 10px; max-height: 60vh; overflow-y: auto;
-    }
+    .data-box { background: var(--box-bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-top: 10px; max-height: 60vh; overflow-y: auto; }
     pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; font-size: 13.5px; line-height: 1.65; }
     .status { margin-top: 10px; font-size: 12.5px; color: var(--pill-text); min-height: 18px; }
-
-    .dev-profile {
-      display: flex; align-items: center; gap: 14px; background: var(--input-bg);
-      border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px;
-    }
-    .avatar-wrap {
-      width: 76px; height: 76px; border-radius: 50%; overflow: hidden; border: 2px solid var(--primary);
-      background: var(--card-2); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
+    .dev-profile { display: flex; align-items: center; gap: 14px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .avatar-wrap { width: 76px; height: 76px; border-radius: 50%; overflow: hidden; border: 2px solid var(--primary); background: var(--card-2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .channel-cards { display: grid; gap: 10px; margin-top: 12px; }
-    .channel-box {
-      display: flex; align-items: center; gap: 12px; background: var(--input-bg);
-      border: 1px solid var(--border); border-radius: 14px; padding: 12px;
-    }
-    .channel-thumb {
-      width: 54px; height: 54px; border-radius: 12px; overflow: hidden; border: 1px solid var(--pill-border);
-      background: var(--card-2); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
+    .channel-box { display: flex; align-items: center; gap: 12px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .channel-thumb { width: 54px; height: 54px; border-radius: 12px; overflow: hidden; border: 1px solid var(--pill-border); background: var(--card-2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .channel-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .channel-info { flex: 1; min-width: 0; }
-    .channel-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .channel-title { font-size: 13.5px; font-weight: 800; }
     .channel-url { font-size: 11.5px; color: var(--muted); word-break: break-all; margin-top: 2px; }
-    .dev-notice {
-      margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--pill-bg);
-      border: 1px solid var(--pill-border); color: var(--text); font-size: 13.5px; font-weight: 700; text-align: center;
-    }
+    .dev-notice { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--pill-bg); border: 1px solid var(--pill-border); font-size: 13.5px; font-weight: 700; text-align: center; }
     .dev-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
   </style>
 </head>
 <body data-theme="default">
-  <div class="fx-ambient" aria-hidden="true"></div>
-
-  <!-- مشهد الكريسماس المرسوم (أشجار + بابا نويل + لمبات + ثلج) -->
-  <div class="xmas-stage" id="xmasStage" aria-hidden="true">
+  <!-- 1. خلفية الرسمي -->
+  <div class="bg-layer bg-default" aria-hidden="true">
+    <div class="radar-ring"></div><div class="radar-ring"></div><div class="radar-ring"></div>
+    <div class="laser-beam" style="left:15%;animation-delay:0s;"></div>
+    <div class="laser-beam" style="left:65%;animation-delay:2.4s;"></div>
+  </div>
+  <!-- 2. خلفية الأزرق -->
+  <div class="bg-layer bg-blue" aria-hidden="true">
+    <div class="cyber-grid"></div>
+    <div id="bluePulses"></div>
+  </div>
+  <!-- 3. خلفية الأصفر -->
+  <div class="bg-layer bg-yellow" aria-hidden="true">
+    <div class="volt-arc"></div>
+    <div id="yellowSparks"></div>
+  </div>
+  <!-- 4. خلفية الموف -->
+  <div class="bg-layer bg-purple" aria-hidden="true">
+    <div class="nebula-orb" style="left:-80px;top:6%;"></div>
+    <div class="nebula-orb o2"></div>
+    <div id="purpleStars"></div>
+  </div>
+  <!-- 5. خلفية الأخضر -->
+  <div class="bg-layer bg-green" aria-hidden="true">
+    <div id="greenMatrix"></div>
+  </div>
+  <!-- 6. خلفية الكريسماس -->
+  <div class="bg-layer bg-christmas" aria-hidden="true">
     <svg class="xmas-wires" viewBox="0 0 1000 36" preserveAspectRatio="none">
       <path d="M0,4 Q125,32 250,4 T500,4 T750,4 T1000,4" fill="none" stroke="rgba(255,215,102,0.55)" stroke-width="2"/>
     </svg>
     <div id="xmasLamps"></div>
-
-    <!-- بابا نويل بالمزلجة -->
     <svg class="santa-sleigh" viewBox="0 0 220 72">
-      <!-- الغزال -->
       <path d="M168,46 L186,44 L194,30 M174,46 L172,62 M184,45 L190,62 M194,30 L204,24 M194,30 L201,35" fill="none" stroke="#d99b66" stroke-width="3" stroke-linecap="round"/>
       <circle cx="195" cy="29" r="3.5" fill="#ff2a3c"/>
-      <!-- حبل المزلجة -->
       <line x1="122" y1="54" x2="170" y2="45" stroke="#ffd766" stroke-width="1.8" stroke-dasharray="4 3"/>
-      <!-- المزلجة -->
       <path d="M22,60 L124,60 Q138,60 144,44 L126,44 L118,54 L28,54 Q18,54 14,46" fill="none" stroke="#ffd766" stroke-width="3.2" stroke-linecap="round"/>
       <path d="M32,54 L120,54 L128,40 L26,40 Z" fill="#d91e36"/>
-      <!-- بابا نويل -->
       <circle cx="76" cy="28" r="10" fill="#ffd9c0"/>
       <path d="M64,25 Q76,6 96,22 L66,24 Z" fill="#d91e36"/>
       <circle cx="96" cy="22" r="4" fill="#fff"/>
       <path d="M66,32 Q76,43 87,32 Z" fill="#fff"/>
       <path d="M60,40 Q76,36 92,40 L94,54 L58,54 Z" fill="#d91e36"/>
     </svg>
-
-    <!-- غابة صنوبر -->
     <div class="xmas-forest">
       <svg class="pine" width="76" height="126" viewBox="0 0 76 126">
-        <rect x="33" y="104" width="10" height="22" fill="#4a2511"/>
-        <polygon points="38,6 12,50 64,50" fill="#0b4f2b"/>
-        <polygon points="38,32 7,80 69,80" fill="#0f6b3a"/>
-        <polygon points="38,58 3,108 73,108" fill="#15874a"/>
-        <circle cx="38" cy="6" r="4.5" fill="#ffd766"/>
-        <circle cx="26" cy="64" r="3" fill="#ff2a3c"/><circle cx="50" cy="74" r="3" fill="#ffd766"/><circle cx="22" cy="96" r="3" fill="#ffd766"/><circle cx="54" cy="98" r="3" fill="#ff2a3c"/>
+        <rect x="33" y="104" width="10" height="22" fill="#4a2511"/><polygon points="38,6 12,50 64,50" fill="#0b4f2b"/><polygon points="38,32 7,80 69,80" fill="#0f6b3a"/><polygon points="38,58 3,108 73,108" fill="#15874a"/><circle cx="38" cy="6" r="4.5" fill="#ffd766"/><circle cx="26" cy="64" r="3" fill="#ff2a3c"/><circle cx="50" cy="74" r="3" fill="#ffd766"/>
       </svg>
       <svg class="pine" width="96" height="148" viewBox="0 0 96 148">
-        <rect x="42" y="122" width="12" height="26" fill="#4a2511"/>
-        <polygon points="48,6 15,58 81,58" fill="#093f22"/>
-        <polygon points="48,36 9,94 87,94" fill="#0d5b32"/>
-        <polygon points="48,68 4,126 92,126" fill="#137541"/>
-        <circle cx="48" cy="6" r="5.5" fill="#ffe599"/>
-        <circle cx="32" cy="74" r="3.5" fill="#ffd766"/><circle cx="64" cy="86" r="3.5" fill="#ff2a3c"/><circle cx="28" cy="112" r="3.5" fill="#ff2a3c"/><circle cx="68" cy="114" r="3.5" fill="#ffd766"/>
+        <rect x="42" y="122" width="12" height="26" fill="#4a2511"/><polygon points="48,6 15,58 81,58" fill="#093f22"/><polygon points="48,36 9,94 87,94" fill="#0d5b32"/><polygon points="48,68 4,126 92,126" fill="#137541"/><circle cx="48" cy="6" r="5.5" fill="#ffe599"/><circle cx="32" cy="74" r="3.5" fill="#ffd766"/><circle cx="64" cy="86" r="3.5" fill="#ff2a3c"/>
       </svg>
       <svg class="pine" width="76" height="126" viewBox="0 0 76 126">
-        <rect x="33" y="104" width="10" height="22" fill="#4a2511"/>
-        <polygon points="38,6 12,50 64,50" fill="#0b4f2b"/>
-        <polygon points="38,32 7,80 69,80" fill="#0f6b3a"/>
-        <polygon points="38,58 3,108 73,108" fill="#15874a"/>
-        <circle cx="38" cy="6" r="4.5" fill="#ffd766"/>
-        <circle cx="28" cy="68" r="3" fill="#ffd766"/><circle cx="48" cy="76" r="3" fill="#ff2a3c"/><circle cx="24" cy="98" r="3" fill="#ff2a3c"/><circle cx="52" cy="96" r="3" fill="#ffd766"/>
+        <rect x="33" y="104" width="10" height="22" fill="#4a2511"/><polygon points="38,6 12,50 64,50" fill="#0b4f2b"/><polygon points="38,32 7,80 69,80" fill="#0f6b3a"/><polygon points="38,58 3,108 73,108" fill="#15874a"/><circle cx="38" cy="6" r="4.5" fill="#ffd766"/><circle cx="28" cy="68" r="3" fill="#ffd766"/><circle cx="48" cy="76" r="3" fill="#ff2a3c"/>
       </svg>
     </div>
     <div id="xmasSnow"></div>
@@ -520,6 +545,11 @@
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c2.5 3.5 5 5.6 5 10a5 5 0 0 1-10 0c0-2.4 1.2-4.3 2.5-5.7.2 1.8 1.2 2.7 2.5 2.7V2z"/></symbol>
+    <symbol id="i-cyber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+    <symbol id="i-orbit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-28 12 12)"/></symbol>
+    <symbol id="i-matrix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4zM8 8v8M12 6v12M16 9v6"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 5 11 9 11 4 18 20 18 15 11 19 11"/><path d="M12 18v4"/></symbol>
     <symbol id="i-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 7 4.5 5L12 5l4.5 7L21 7l-2 11H5L3 7z"/></symbol>
     <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></symbol>
@@ -539,14 +569,16 @@
     <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></symbol>
-    <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16c3.3 0 6-2.7 6-6 0-5.5-4.5-9.7-10-9.7z"/></symbol>
   </svg>
 
   <div class="app">
     <div class="theme-bar">
-      <div class="theme-chip"><span class="theme-dot"></span><span id="themeLabel">الثيم: الرسمي</span></div>
+      <div class="theme-chip">
+        <svg class="ico" id="themeActiveIcon"><use href="#i-flame"/></svg>
+        <span id="themeLabel">الثيم: الرسمي</span>
+      </div>
       <button class="theme-picker-btn" id="openThemeModal" type="button">
-        <svg class="ico"><use href="#i-palette"/></svg>
+        <svg class="ico" id="themeBtnIcon"><use href="#i-flame"/></svg>
         اختيار الثيم
       </button>
     </div>
@@ -566,26 +598,11 @@
         </div>
 
         <div class="meta-grid">
-          <div class="meta-box">
-            <div class="meta-label"><svg class="ico"><use href="#i-crown"/></svg> المطور</div>
-            <div class="meta-val">𝑺𝑯𝑨𝑫𝑶𝑾 𝑬𝑳 𝒀𝑶𝑼𝑻𝑼𝑩𝑬𝑹</div>
-          </div>
-          <div class="meta-box">
-            <div class="meta-label"><svg class="ico"><use href="#i-link"/></svg> يوزر المطور</div>
-            <div class="meta-val">@S_7_Y6</div>
-          </div>
-          <div class="meta-box">
-            <div class="meta-label"><svg class="ico"><use href="#i-chat"/></svg> Chat ID</div>
-            <div class="meta-val" id="chatIdDisplay">—</div>
-          </div>
-          <div class="meta-box">
-            <div class="meta-label"><svg class="ico"><use href="#i-hash"/></svg> رقم الإرسال</div>
-            <div class="meta-val" id="subIdDisplay">—</div>
-          </div>
-          <div class="meta-box" style="grid-column: 1 / -1;">
-            <div class="meta-label"><svg class="ico"><use href="#i-pulse"/></svg> الحالة</div>
-            <div class="meta-val summary-clamp" id="statusMetaDisplay">—</div>
-          </div>
+          <div class="meta-box"><div class="meta-label"><svg class="ico"><use href="#i-crown"/></svg> المطور</div><div class="meta-val">𝑺𝑯𝑨𝑫𝑶𝑾 𝑬𝑳 𝒀𝑶𝑼𝑻𝑼𝑩𝑬𝑹</div></div>
+          <div class="meta-box"><div class="meta-label"><svg class="ico"><use href="#i-link"/></svg> يوزر المطور</div><div class="meta-val">@S_7_Y6</div></div>
+          <div class="meta-box"><div class="meta-label"><svg class="ico"><use href="#i-chat"/></svg> Chat ID</div><div class="meta-val" id="chatIdDisplay">—</div></div>
+          <div class="meta-box"><div class="meta-label"><svg class="ico"><use href="#i-hash"/></svg> رقم الإرسال</div><div class="meta-val" id="subIdDisplay">—</div></div>
+          <div class="meta-box" style="grid-column: 1 / -1;"><div class="meta-label"><svg class="ico"><use href="#i-pulse"/></svg> الحالة</div><div class="meta-val summary-clamp" id="statusMetaDisplay">—</div></div>
         </div>
 
         <div class="row">
@@ -603,9 +620,8 @@
           <button class="service-btn" data-key="contact"><span class="btn-head"><svg class="ico"><use href="#i-book"/></svg> Contact</span></button>
           <button class="service-btn" data-key="info_phone"><span class="btn-head"><svg class="ico"><use href="#i-cpu"/></svg> Info Phone</span></button>
           <button class="service-btn" data-key="check"><span class="btn-head"><svg class="ico"><use href="#i-shield"/></svg> Check</span></button>
-          <button class="service-btn" data-key="notification" style="grid-column: 1 / -1;"><span class="btn-head"><svg class="ico"><use href="#i-bell"/></svg> Notification</span></button>
+          <button class="service-btn" data-key="notification"><span class="btn-head"><svg class="ico"><use href="#i-bell"/></svg> Notification</span></button>
         </div>
-
         <button class="dev-btn" id="openDevBtn"><svg class="ico"><use href="#i-crown"/></svg> معلومات المطور</button>
       </div>
 
@@ -616,17 +632,11 @@
         </div>
         <div class="wallet-list">
           <div class="wallet-item">
-            <div class="wallet-meta">
-              <div class="wallet-name"><svg class="ico"><use href="#i-wallet"/></svg> فودافون كاش</div>
-              <div class="wallet-num" id="vfCashNum">01006857640</div>
-            </div>
+            <div><div class="wallet-name"><svg class="ico"><use href="#i-wallet"/></svg> فودافون كاش</div><div class="wallet-num">01006857640</div></div>
             <button class="copy-btn" data-copy="01006857640"><svg class="ico"><use href="#i-copy"/></svg> نسخ</button>
           </div>
           <div class="wallet-item">
-            <div class="wallet-meta">
-              <div class="wallet-name"><svg class="ico"><use href="#i-wallet"/></svg> اتصالات كاش</div>
-              <div class="wallet-num" id="etCashNum">01131429243</div>
-            </div>
+            <div><div class="wallet-name"><svg class="ico"><use href="#i-wallet"/></svg> اتصالات كاش</div><div class="wallet-num">01131429243</div></div>
             <button class="copy-btn" data-copy="01131429243"><svg class="ico"><use href="#i-copy"/></svg> نسخ</button>
           </div>
         </div>
@@ -647,7 +657,7 @@
           <div class="meta-box"><div class="meta-label"><svg class="ico"><use href="#i-pulse"/></svg> حالة الفتح</div><div class="meta-val" id="detailStatus">—</div></div>
           <div class="meta-box"><div class="meta-label"><svg class="ico"><use href="#i-shield"/></svg> الفحص</div><div class="meta-val" id="detailCheckState">—</div></div>
         </div>
-        <div class="data-box" id="detailTextBox"><pre id="detailContent">جاري التحميل...</pre></div>
+        <div class="data-box"><pre id="detailContent">جاري التحميل...</pre></div>
         <div class="status" id="detailNote"></div>
       </div>
     </section>
@@ -668,18 +678,12 @@
         <div class="channel-cards">
           <div class="channel-box">
             <div class="channel-thumb" id="tgThumbWrap"><img id="tgThumbImg" alt="صورة قناة التليجرام" /></div>
-            <div class="channel-info">
-              <div class="channel-title">قناة التليجرام</div>
-              <div class="channel-url">https://t.me/saif_elyoutube</div>
-            </div>
+            <div class="channel-info"><div class="channel-title">قناة التليجرام</div><div class="channel-url">https://t.me/saif_elyoutube</div></div>
             <a class="link-btn" href="https://t.me/saif_elyoutube" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-external"/></svg> فتح</a>
           </div>
           <div class="channel-box">
             <div class="channel-thumb" id="ytThumbWrap"><img id="ytThumbImg" alt="صورة قناة اليوتيوب" /></div>
-            <div class="channel-info">
-              <div class="channel-title">قناة اليوتيوب</div>
-              <div class="channel-url">https://www.youtube.com/@saif_elyoutuber</div>
-            </div>
+            <div class="channel-info"><div class="channel-title">قناة اليوتيوب</div><div class="channel-url">https://www.youtube.com/@saif_elyoutuber</div></div>
             <a class="link-btn" href="https://www.youtube.com/@saif_elyoutuber" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-external"/></svg> فتح</a>
           </div>
         </div>
@@ -699,22 +703,64 @@
     const ONLINE_WINDOW_MINUTES = 3;
 
     const THEMES = [
-      { id: "default",   label: "الرسمي",     swatch: "linear-gradient(135deg,#ff1e42,#3b030d)" },
-      { id: "blue",      label: "الأزرق",     swatch: "linear-gradient(135deg,#00b4ff,#071c42)" },
-      { id: "yellow",    label: "الأصفر",    swatch: "linear-gradient(135deg,#ffc400,#382500)" },
-      { id: "purple",    label: "الموف",      swatch: "linear-gradient(135deg,#b347ff,#260642)" },
-      { id: "green",     label: "الأخضر",     swatch: "linear-gradient(135deg,#00e676,#043019)" },
-      { id: "christmas", label: "الكريسماس", swatch: "linear-gradient(135deg,#ff2a3c 0%,#0d6e3b 55%,#ffd766 100%)" },
+      { id: "default",   label: "الرسمي",     icon: "i-flame",  color: "#ff1e42" },
+      { id: "blue",      label: "الأزرق",     icon: "i-cyber",  color: "#00b4ff" },
+      { id: "yellow",    label: "الأصفر",    icon: "i-bolt",   color: "#ffc400" },
+      { id: "purple",    label: "الموف",      icon: "i-orbit",  color: "#b347ff" },
+      { id: "green",     label: "الأخضر",     icon: "i-matrix", color: "#00e676" },
+      { id: "christmas", label: "الكريسماس", icon: "i-tree",   color: "#ffd766" },
     ];
 
-    let xmasBuilt = false;
-    function buildChristmasStage() {
-      if (xmasBuilt) return;
-      xmasBuilt = true;
-      const lamps = document.getElementById("xmasLamps");
-      const snow = document.getElementById("xmasSnow");
-      const colors = ["#ff2a3c", "#00e676", "#ffd766", "#38bdf8"];
+    let builtFx = false;
+    function buildThemeBackgrounds() {
+      if (builtFx) return;
+      builtFx = true;
 
+      const blue = document.getElementById("bluePulses");
+      for (let i = 0; i < 12; i++) {
+        const p = document.createElement("span");
+        p.className = "data-pulse";
+        p.style.left = (5 + i * 8) + "%";
+        p.style.animationDuration = (3.5 + Math.random() * 4) + "s";
+        p.style.animationDelay = (-Math.random() * 5) + "s";
+        blue.appendChild(p);
+      }
+
+      const yellow = document.getElementById("yellowSparks");
+      for (let i = 0; i < 18; i++) {
+        const s = document.createElement("span");
+        s.className = "spark";
+        s.style.left = (Math.random() * 100) + "%";
+        s.style.animationDuration = (2.8 + Math.random() * 3.5) + "s";
+        s.style.animationDelay = (-Math.random() * 4) + "s";
+        yellow.appendChild(s);
+      }
+
+      const purple = document.getElementById("purpleStars");
+      for (let i = 0; i < 26; i++) {
+        const d = document.createElement("span");
+        d.className = "star-dot";
+        const sz = 2 + Math.random() * 3;
+        d.style.width = sz + "px"; d.style.height = sz + "px";
+        d.style.left = (Math.random() * 100) + "%";
+        d.style.top = (Math.random() * 100) + "%";
+        d.style.animationDuration = (2 + Math.random() * 3) + "s";
+        d.style.animationDelay = (-Math.random() * 3) + "s";
+        purple.appendChild(d);
+      }
+
+      const green = document.getElementById("greenMatrix");
+      for (let i = 0; i < 20; i++) {
+        const m = document.createElement("span");
+        m.className = "matrix-col";
+        m.style.left = (2 + i * 5) + "%";
+        m.style.animationDuration = (2.6 + Math.random() * 3.8) + "s";
+        m.style.animationDelay = (-Math.random() * 4) + "s";
+        green.appendChild(m);
+      }
+
+      const lamps = document.getElementById("xmasLamps");
+      const colors = ["#ff2a3c", "#00e676", "#ffd766", "#38bdf8"];
       for (let i = 0; i < 14; i++) {
         const l = document.createElement("span");
         l.className = "xmas-lamp";
@@ -725,12 +771,13 @@
         l.style.animationDelay = (i * 0.18) + "s";
         lamps.appendChild(l);
       }
+
+      const snow = document.getElementById("xmasSnow");
       for (let i = 0; i < 36; i++) {
         const f = document.createElement("span");
         f.className = "flake";
         const sz = 2.5 + Math.random() * 4;
-        f.style.width = sz + "px";
-        f.style.height = sz + "px";
+        f.style.width = sz + "px"; f.style.height = sz + "px";
         f.style.left = (Math.random() * 100) + "%";
         f.style.setProperty("--dx", ((Math.random() - 0.5) * 110) + "px");
         f.style.animationDuration = (4.5 + Math.random() * 6.5) + "s";
@@ -749,7 +796,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "theme-option" + (t.id === currentThemeId ? " active" : "");
-        btn.innerHTML = `<span class="swatch" style="background:${t.swatch}"></span><span>${t.label}</span>`;
+        btn.innerHTML = `<span class="theme-opt-ico" style="color:${t.color}"><svg class="ico"><use href="#${t.icon}"/></svg></span><span>${t.label}</span>`;
         btn.addEventListener("click", () => {
           setTheme(t.id);
           themeModal.classList.remove("open");
@@ -763,15 +810,14 @@
       currentThemeId = found.id;
       document.body.setAttribute("data-theme", found.id);
       document.getElementById("themeLabel").textContent = `الثيم: ${found.label}`;
-      if (found.id === "christmas") buildChristmasStage();
+      document.getElementById("themeActiveIcon").innerHTML = `<use href="#${found.icon}"/>`;
+      document.getElementById("themeBtnIcon").innerHTML = `<use href="#${found.icon}"/>`;
+      buildThemeBackgrounds();
       try { localStorage.setItem("shadow_theme", found.id); } catch (_) {}
       renderThemeOptions();
     }
 
-    document.getElementById("openThemeModal").addEventListener("click", () => {
-      renderThemeOptions();
-      themeModal.classList.add("open");
-    });
+    document.getElementById("openThemeModal").addEventListener("click", () => { renderThemeOptions(); themeModal.classList.add("open"); });
     document.getElementById("closeThemeModal").addEventListener("click", () => themeModal.classList.remove("open"));
     themeModal.addEventListener("click", (e) => { if (e.target === themeModal) themeModal.classList.remove("open"); });
 
@@ -783,14 +829,8 @@
 
     const DEV_AVATAR_URL = "https://i.ibb.co/zhxYSd2b/71165c83ad7dcf681fc349dc2ab5ce6a.jpg";
     const CHANNEL_AVATAR_URL = "https://i.ibb.co/GQ903yGC/6fc03a360563dfe9f22646bcfcadded2.jpg";
-
     const SUPPORT_WALLETS = { vodafone: "01006857640", etisalat: "01131429243" };
-    const DEV_INFO = {
-      name: "𝑺𝑯𝑨𝑫𝑶𝑾 𝑬𝑳 𝒀𝑶𝑼𝑻𝑼𝑩𝑬𝑹",
-      username: "@S_7_Y6",
-      channelUrl: "https://t.me/saif_elyoutube",
-      youtubeUrl: "https://www.youtube.com/@saif_elyoutuber",
-    };
+    const DEV_INFO = { channelUrl: "https://t.me/saif_elyoutube", youtubeUrl: "https://www.youtube.com/@saif_elyoutuber" };
 
     const SERVICE_MAP = {
       location:     { label: "Location",     icon: "i-pin",    field: "tv1" },
@@ -805,16 +845,9 @@
     function mountImage(imgId, wrapId, url, fallbackIconId) {
       const img = document.getElementById(imgId);
       const wrap = document.getElementById(wrapId);
-      if (!url) {
-        img?.remove();
-        wrap.innerHTML = `<svg class="ico ico-lg"><use href="#${fallbackIconId}"/></svg>`;
-        return;
-      }
+      if (!url) { img?.remove(); wrap.innerHTML = `<svg class="ico ico-lg"><use href="#${fallbackIconId}"/></svg>`; return; }
       img.src = url;
-      img.onerror = () => {
-        img.remove();
-        wrap.innerHTML = `<svg class="ico ico-lg"><use href="#${fallbackIconId}"/></svg>`;
-      };
+      img.onerror = () => { img.remove(); wrap.innerHTML = `<svg class="ico ico-lg"><use href="#${fallbackIconId}"/></svg>`; };
     }
 
     mountImage("devAvatarImg", "devAvatarWrap", DEV_AVATAR_URL, "i-crown");
@@ -826,22 +859,13 @@
 
     const urlParams = new URLSearchParams(window.location.search);
     const tgUser = tg?.initDataUnsafe?.user || {};
-    const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || "مستخدم تليجرام";
-    const userHandle = tgUser.username ? `@${tgUser.username}` : "غير متوفر";
-    const userPhotoUrl = urlParams.get("photo_url") || tgUser.photo_url || "";
-    const queryChatId = (urlParams.get("chat_id") || "").trim();
-    const autoChatId = queryChatId || DEFAULT_CHAT_ID;
+    document.getElementById("tgName").textContent = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || "مستخدم تليجرام";
+    document.getElementById("tgUsername").textContent = tgUser.username ? `@${tgUser.username}` : "غير متوفر";
+    mountImage("tgAvatarImg", "tgAvatarWrap", urlParams.get("photo_url") || tgUser.photo_url || "", "i-user");
 
-    document.getElementById("tgName").textContent = fullName;
-    document.getElementById("tgUsername").textContent = userHandle;
-    mountImage("tgAvatarImg", "tgAvatarWrap", userPhotoUrl, "i-user");
-
+    const autoChatId = (urlParams.get("chat_id") || "").trim() || DEFAULT_CHAT_ID;
     const chatIdInput = document.getElementById("chatIdInput");
     const statusMsg = document.getElementById("statusMsg");
-    const homeView = document.getElementById("homeView");
-    const detailView = document.getElementById("detailView");
-    const devView = document.getElementById("devView");
-
     chatIdInput.value = autoChatId;
     document.getElementById("chatIdDisplay").textContent = autoChatId;
 
@@ -849,41 +873,18 @@
     let currentKey = null;
 
     function switchView(view) {
-      homeView.classList.toggle("active", view === "home");
-      detailView.classList.toggle("active", view === "detail");
-      devView.classList.toggle("active", view === "dev");
+      document.getElementById("homeView").classList.toggle("active", view === "home");
+      document.getElementById("detailView").classList.toggle("active", view === "detail");
+      document.getElementById("devView").classList.toggle("active", view === "dev");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function getRecordTimeMs(rec) {
-      if (!rec) return NaN;
-      if (typeof rec.ts === "number") return rec.ts;
-      if (rec.ts && !Number.isNaN(Number(rec.ts))) return Number(rec.ts);
-      if (rec.created_at) return Date.parse(rec.created_at);
-      return NaN;
-    }
-
     function getAppOpenStatus(rec) {
-      const tsMs = getRecordTimeMs(rec);
-      if (!Number.isFinite(tsMs)) {
-        return { isOpen: false, label: "لم يفتح التطبيق", detail: "لا يوجد تسجيل دخول لهذا Chat ID." };
-      }
-      const diffMinutes = (Date.now() - tsMs) / 60000;
-      if (diffMinutes <= ONLINE_WINDOW_MINUTES) {
-        return { isOpen: true, label: "مفتوح الآن ✅", detail: "المستخدم فتح التطبيق مؤخراً والاتصال نشط." };
-      }
-      return { isOpen: false, label: "مغلق / غير متصل ❌", detail: "المستخدم لم يفتح التطبيق خلال الفترة الحالية." };
-    }
-
-    function firebaseEndpoint(chatId) {
-      return `${FIREBASE_DB_URL}/submissions/${encodeURIComponent(chatId)}/latest.json`;
-    }
-
-    async function fetchLatest(chatId) {
-      const res = await fetch(`${firebaseEndpoint(chatId)}?t=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      return (data && typeof data === "object") ? data : null;
+      const tsMs = rec ? (typeof rec.ts === "number" ? rec.ts : (rec.ts && !Number.isNaN(Number(rec.ts)) ? Number(rec.ts) : Date.parse(rec.created_at || ""))) : NaN;
+      if (!Number.isFinite(tsMs)) return { isOpen: false, label: "لم يفتح التطبيق", detail: "لا يوجد تسجيل دخول لهذا Chat ID." };
+      return ((Date.now() - tsMs) / 60000) <= ONLINE_WINDOW_MINUTES
+        ? { isOpen: true, label: "مفتوح الآن ✅", detail: "المستخدم فتح التطبيق مؤخراً والاتصال نشط." }
+        : { isOpen: false, label: "مغلق / غير متصل ❌", detail: "المستخدم لم يفتح التطبيق خلال الفترة الحالية." };
     }
 
     async function syncData() {
@@ -892,19 +893,21 @@
       document.getElementById("chatIdDisplay").textContent = chatId;
       statusMsg.textContent = "جاري التحديث...";
       try {
-        const rec = await fetchLatest(chatId);
-        latestRecord = rec;
-        if (!rec) {
+        const res = await fetch(`${FIREBASE_DB_URL}/submissions/${encodeURIComponent(chatId)}/latest.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const rec = await res.json();
+        latestRecord = (rec && typeof rec === "object") ? rec : null;
+        if (!latestRecord) {
           document.getElementById("subIdDisplay").textContent = "—";
           document.getElementById("statusMetaDisplay").textContent = "لم يفتح التطبيق";
           statusMsg.textContent = "لا يوجد سجل لهذا Chat ID.";
           return null;
         }
-        const openState = getAppOpenStatus(rec);
-        document.getElementById("subIdDisplay").textContent = rec.run_id || rec.id || "—";
+        const openState = getAppOpenStatus(latestRecord);
+        document.getElementById("subIdDisplay").textContent = latestRecord.run_id || latestRecord.id || "—";
         document.getElementById("statusMetaDisplay").textContent = openState.label;
         statusMsg.textContent = "تم التحديث.";
-        return rec;
+        return latestRecord;
       } catch (e) {
         statusMsg.textContent = `تعذر التحديث (${e.message || "تحقق من الصلاحيات"}).`;
         return null;
@@ -913,24 +916,18 @@
 
     function renderDetail(key, rec) {
       const cfg = SERVICE_MAP[key];
-      const chatId = (chatIdInput.value || autoChatId || "—").trim();
-      document.getElementById("detailTitle").innerHTML = `<svg class="ico"><use href="#${cfg.icon}"/></svg>${cfg.label}`;
       const openState = getAppOpenStatus(rec);
-      document.getElementById("detailChatId").textContent = chatId;
+      document.getElementById("detailTitle").innerHTML = `<svg class="ico"><use href="#${cfg.icon}"/></svg>${cfg.label}`;
+      document.getElementById("detailChatId").textContent = (chatIdInput.value || autoChatId || "—").trim();
       document.getElementById("detailSubId").textContent = rec?.run_id || rec?.id || "—";
       document.getElementById("detailStatus").textContent = openState.label;
       document.getElementById("detailCheckState").textContent = openState.isOpen ? "نشط" : "متوقف";
-
       if (key === "check") {
         document.getElementById("detailContent").textContent = `نتيجة الفحص: ${openState.label}\n${openState.detail}`;
         document.getElementById("detailNote").textContent = `نافذة الفحص: آخر ${ONLINE_WINDOW_MINUTES} دقائق.`;
       } else if (key === "notification") {
-        const notifText = (rec?.tv6 && String(rec.tv6).trim())
-          ? String(rec.tv6).trim()
-          : (rec?.tv7 && String(rec.tv7).trim())
-            ? String(rec.tv7).trim()
-            : "— لا توجد إشعارات —";
-        document.getElementById("detailContent").textContent = notifText;
+        const txt = (rec?.tv6 && String(rec.tv6).trim()) || (rec?.tv7 && String(rec.tv7).trim()) || "— لا توجد إشعارات —";
+        document.getElementById("detailContent").textContent = String(txt).trim();
         document.getElementById("detailNote").textContent = "الإشعارات الواردة";
       } else {
         const v = rec?.[cfg.field];
@@ -940,13 +937,9 @@
     }
 
     async function copyText(text, label, targetStatusId = "supportStatus") {
-      const statusEl = document.getElementById(targetStatusId);
-      try {
-        await navigator.clipboard.writeText(text);
-        statusEl.textContent = `تم نسخ ${label}.`;
-      } catch {
-        statusEl.textContent = "تعذر النسخ تلقائياً، انسخها يدوياً.";
-      }
+      const el = document.getElementById(targetStatusId);
+      try { await navigator.clipboard.writeText(text); el.textContent = `تم نسخ ${label}.`; }
+      catch { el.textContent = "تعذر النسخ تلقائياً، انسخها يدوياً."; }
     }
 
     document.querySelectorAll(".service-btn").forEach((btn) => {
@@ -963,19 +956,10 @@
     document.getElementById("devBackBtn").addEventListener("click", () => switchView("home"));
     document.getElementById("copyChannelBtn").addEventListener("click", () => copyText(DEV_INFO.channelUrl, "رابط قناة التليجرام", "devStatus"));
     document.getElementById("copyYoutubeBtn").addEventListener("click", () => copyText(DEV_INFO.youtubeUrl, "رابط قناة اليوتيوب", "devStatus"));
-
     document.querySelectorAll(".wallet-item .copy-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const num = btn.dataset.copy;
-        const name = num === SUPPORT_WALLETS.vodafone ? "فودافون كاش" : "اتصالات كاش";
-        copyText(num, name, "supportStatus");
-      });
+      btn.addEventListener("click", () => copyText(btn.dataset.copy, btn.dataset.copy === SUPPORT_WALLETS.vodafone ? "فودافون كاش" : "اتصالات كاش", "supportStatus"));
     });
-
-    document.getElementById("copyAllSupportBtn").addEventListener("click", () => {
-      copyText(`فودافون كاش: ${SUPPORT_WALLETS.vodafone}\nاتصالات كاش: ${SUPPORT_WALLETS.etisalat}\nقريباً سوف يتوفر دفع PayPal`, "بيانات الدعم", "supportStatus");
-    });
-
+    document.getElementById("copyAllSupportBtn").addEventListener("click", () => copyText(`فودافون كاش: ${SUPPORT_WALLETS.vodafone}\nاتصالات كاش: ${SUPPORT_WALLETS.etisalat}\nقريباً سوف يتوفر دفع PayPal`, "بيانات الدعم", "supportStatus"));
     document.getElementById("backBtn").addEventListener("click", () => switchView("home"));
     document.getElementById("syncBtn").addEventListener("click", () => syncData());
     syncData();
